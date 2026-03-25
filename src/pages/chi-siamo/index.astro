@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Chi siamo — Un progetto di RossoZingone"
+  description="VibeMarketing.it è un progetto editoriale di RossoZingone Srl Unipersonale, Pesaro. Le guide sono scritte da Francesco Zingone — 27 anni di marketing per PMI italiane."
+>
+
+  <article class="content">
+    <div class="hero">
+      <h1>Chi c'è dietro VibeMarketing.it</h1>
+      <p class="hero-lead">Un progetto editoriale di <a href="https://rossozingone.it">RossoZingone</a>, Pesaro.</p>
+    </div>
+
+    <section class="section">
+      <h2>Perché questo sito</h2>
+      <p>Il vibe marketing è un termine nuovo che descrive un cambiamento reale: l'intelligenza artificiale sta ridefinendo come si fa marketing nelle PMI. Ma la maggior parte dei contenuti in circolazione è superficiale — traduzione di articoli americani, hype senza sostanza, o promozione mascherata da guida.</p>
+      <p>VibeMarketing.it nasce per offrire risorse concrete a imprenditori e professionisti che vogliono capire cosa funziona davvero, quanto costa, e come applicarlo nel contesto delle PMI italiane.</p>
+    </section>
+
+    <section class="section">
+      <h2>Chi scrive</h2>
+      <p>Le guide sono scritte da <strong>Francesco Zingone</strong> — <a href="https://rossozingone.it/servizi/fractional-cmo-ceo/">Fractional CMO e CEO</a> per PMI italiane dal 1998. 27 anni di esperienza nel marketing per piccole e medie imprese, con un focus specifico sull'integrazione dell'intelligenza artificiale nei processi aziendali dal 2022.</p>
+
+      <div class="credentials">
+        <div class="credential">
+          <span class="credential-label">Formazione</span>
+          <span class="credential-value">SDA Bocconi — Executive Business Management (2025)</span>
+        </div>
+        <div class="credential">
+          <span class="credential-label">Certificazioni</span>
+          <span class="credential-value">Google Ads Partner · BDS Ambassador AICIM · MITx Entrepreneurship</span>
+        </div>
+        <div class="credential">
+          <span class="credential-label">Network</span>
+          <span class="credential-value">Fractional Manager Italia · FederManager</span>
+        </div>
+        <div class="credential">
+          <span class="credential-label">Base</span>
+          <span class="credential-value">Pesaro, Italia — operativo su PMI di Pesaro, Rimini, Marche e tutta Italia</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>RossoZingone</h2>
+      <p><a href="https://rossozingone.it">RossoZingone Srl Unipersonale</a> è una società di consulenza direzionale con sede a Pesaro, attiva dal 1998. Offre servizi di <a href="https://rossozingone.it/servizi/fractional-cmo-ceo/">direzione marketing e gestione aziendale part-time</a>, <a href="https://rossozingone.it/servizi/intelligenza-artificiale-per-pmi/">integrazione dell'intelligenza artificiale per PMI</a>, <a href="https://rossozingone.it/servizi/digital-marketing/">digital marketing</a>, <a href="https://rossozingone.it/servizi/lead-generation/">lead generation</a> e <a href="https://rossozingone.it/servizi/formazione-aziendale/">formazione aziendale</a>.</p>
+      <p>Tra i clienti: Wienerberger, Gruppo SGR, Italian Exhibition Group, CARP Trasporti, Labirinto Cooperativa Sociale.</p>
+    </section>
+
+    <section class="section cta-section">
+      <h2>Contatti</h2>
+      <p>Per approfondire o per un Discovery Day gratuito:<br />
+        <a href="https://rossozingone.it/contatti/">rossozingone.it/contatti</a><br />
+        <a href="mailto:info@rossozingone.it">info@rossozingone.it</a><br />
+        +39 333 647 2122
+      </p>
+    </section>
+  </article>
+
+</BaseLayout>
+
+<style>
+  .content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .hero {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-lead {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+  }
+
+  .section {
+    margin-bottom: 2.5rem;
+  }
+
+  .section h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section p {
+    margin-bottom: 1rem;
+  }
+
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
+
+  .credential {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .credential-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+  }
+
+  .credential-value {
+    font-size: 0.9375rem;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .cta-section {
+    background: var(--color-accent-light);
+    padding: 2rem;
+    border-radius: 8px;
+  }
+
+  .cta-section h2 {
+    color: var(--color-accent-dark);
+  }
+</style>

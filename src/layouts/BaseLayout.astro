@@ -1,0 +1,257 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  faqSchema?: Array<{ question: string; answer: string }>;
+  articleSchema?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified?: string;
+  };
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  faqSchema,
+  articleSchema,
+} = Astro.props;
+
+const site = 'https://vibemarketing.it';
+const pageTitle = `${title} | VibeMarketing.it`;
+const canonicalUrl = canonicalPath ? new URL(canonicalPath, site).href : new URL(Astro.url.pathname, site).href;
+
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site}/#website`,
+      name: "VibeMarketing.it",
+      url: site,
+      description: "Risorse sul vibe marketing per PMI italiane. Un progetto editoriale di RossoZingone.",
+      publisher: {
+        "@type": "Organization",
+        "@id": "https://rossozingone.it/#organization",
+        name: "RossoZingone Srl Unipersonale",
+        url: "https://rossozingone.it",
+      },
+    },
+    ...(faqSchema ? [{
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      mainEntity: faqSchema.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    }] : []),
+    ...(articleSchema ? [{
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      headline: articleSchema.headline,
+      description: articleSchema.description,
+      datePublished: articleSchema.datePublished,
+      dateModified: articleSchema.dateModified ?? articleSchema.datePublished,
+      author: {
+        "@type": "Person",
+        name: "Francesco Zingone",
+        url: "https://rossozingone.it/chi-sono/",
+        jobTitle: "Fractional CMO / CEO",
+      },
+      publisher: {
+        "@type": "Organization",
+        "@id": "https://rossozingone.it/#organization",
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": canonicalUrl,
+      },
+    }] : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </noscript>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:site_name" content="VibeMarketing.it" />
+  <meta property="og:locale" content="it_IT" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+
+  <style is:global>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --color-bg: #fafaf8;
+      --color-surface: #ffffff;
+      --color-text: #1a1a1a;
+      --color-text-secondary: #5a5a58;
+      --color-accent: #6d28d9;
+      --color-accent-light: #ede9fe;
+      --color-accent-dark: #4c1d95;
+      --color-border: #e5e5e0;
+      --color-rosso: #a52020;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --max-width: 720px;
+    }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--color-text);
+      background: var(--color-bg);
+    }
+
+    a { color: var(--color-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    ::selection { background: var(--color-accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">Vibe<span class="logo-accent">Marketing</span>.it</a>
+      <nav>
+        <a href="/guida/">Guida</a>
+        <a href="/chi-siamo/">Chi siamo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-brand">
+        VibeMarketing.it — Un progetto editoriale di <a href="https://rossozingone.it" target="_blank" rel="noopener noreferrer">RossoZingone Srl</a>, Pesaro.
+      </p>
+      <nav class="footer-nav">
+        <a href="/">Home</a>
+        <a href="/guida/">Guida</a>
+        <a href="/chi-siamo/">Chi siamo</a>
+        <a href="https://rossozingone.it" target="_blank" rel="noopener noreferrer">RossoZingone.it</a>
+      </nav>
+      <p class="footer-legal">© 2026 RossoZingone Srl Unipersonale — P.IVA 02866620418</p>
+    </div>
+  </footer>
+
+  <style>
+    .header {
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-surface);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .logo-accent { color: var(--color-accent); }
+    .logo:hover { text-decoration: none; }
+    nav { display: flex; gap: 1.5rem; }
+    nav a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--color-accent); text-decoration: none; }
+
+    .footer {
+      border-top: 1px solid var(--color-border);
+      background: var(--color-surface);
+      margin-top: 4rem;
+      padding: 2.5rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .footer-brand {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+    }
+    .footer-brand a { color: var(--color-rosso); font-weight: 600; }
+    .footer-nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .footer-nav a {
+      font-size: 0.8125rem;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+    }
+    .footer-nav a:hover { color: var(--color-accent); }
+    .footer-legal {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      opacity: 0.6;
+    }
+  </style>
+</body>
+</html>

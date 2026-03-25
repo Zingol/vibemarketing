@@ -1,0 +1,575 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Vibe Marketing per PMI: guida pratica con strumenti e metodo"
+  description="Guida completa al vibe marketing per PMI italiane. Strumenti, processo step-by-step, costi, rischi e come partire. Con esempi dal contesto PMI italiano."
+  articleSchema={{
+    headline: "Vibe Marketing per PMI: guida pratica con strumenti e metodo",
+    description: "Guida completa al vibe marketing per PMI italiane. Strumenti, processo step-by-step, costi, rischi e come partire.",
+    datePublished: "2026-03-25",
+    dateModified: "2026-03-25",
+  }}
+  faqSchema={[
+    {
+      question: "Quanto costa fare vibe marketing in una PMI?",
+      answer: "Gli strumenti base costano tra 50 e 200 euro al mese: un abbonamento a Claude o ChatGPT (20€/mese), uno strumento per immagini come Midjourney (10-30€/mese), e opzionalmente una piattaforma di automazione come Make (9-29€/mese). Il costo principale non è lo strumento ma il tempo di chi lo usa e la competenza strategica di chi lo dirige.",
+    },
+    {
+      question: "Serve un team per fare vibe marketing?",
+      answer: "No. Il vibe marketing permette a una persona sola con competenze strategiche di produrre output che prima richiedeva un team di 3-4 persone. Ma la persona deve avere esperienza di marketing e conoscenza del mercato — l'AI accelera l'esecuzione, non sostituisce la strategia.",
+    },
+    {
+      question: "Il vibe marketing funziona per il B2B?",
+      answer: "Sì, con un approccio diverso dal B2C. Nel B2B il vibe marketing è particolarmente efficace per la creazione rapida di contenuti tecnici, la personalizzazione delle sequenze di outreach, la generazione di landing page per campagne specifiche e l'automazione del nurturing dei lead.",
+    },
+    {
+      question: "Quali sono i rischi del vibe marketing?",
+      answer: "I tre rischi principali sono: produrre contenuti generici e indistinguibili dalla concorrenza (se tutti usano gli stessi prompt), perdere il controllo del tono di voce del brand, e confondere velocità con strategia — lanciare campagne velocemente nella direzione sbagliata resta un errore, solo più veloce.",
+    },
+    {
+      question: "Da dove parto se non ho mai usato l'AI per il marketing?",
+      answer: "Parti da un singolo strumento (Claude o ChatGPT) e da un singolo task: scrivere i testi per i social o per le email. Usalo ogni giorno per un mese. Quando sei fluido con il prompt, aggiungi un secondo strumento — tipicamente le automazioni con Make o n8n. Scala gradualmente.",
+    },
+  ]}
+>
+
+  <article class="content">
+    <div class="hero">
+      <p class="hero-label">Guida completa</p>
+      <h1>Vibe Marketing per PMI: strumenti, metodo e processo step-by-step</h1>
+      <p class="hero-lead">Tutto quello che un imprenditore o un marketing manager di una PMI italiana deve sapere per applicare il vibe marketing: strumenti concreti, costi reali, processo operativo e rischi da evitare.</p>
+      <p class="hero-meta">Aggiornato: Marzo 2026 · Tempo di lettura: 12 minuti</p>
+    </div>
+
+    <nav class="toc">
+      <p class="toc-title">Indice</p>
+      <ol>
+        <li><a href="#definizione">Cos'è il vibe marketing (definizione operativa)</a></li>
+        <li><a href="#differenza">Differenza tra vibe marketing e AI-assisted marketing</a></li>
+        <li><a href="#stack">Lo stack tecnologico completo</a></li>
+        <li><a href="#processo">Il processo in 5 step</a></li>
+        <li><a href="#costi">Costi reali per una PMI</a></li>
+        <li><a href="#b2b">Vibe marketing nel B2B</a></li>
+        <li><a href="#locale">Vibe marketing per PMI italiane: il contesto locale</a></li>
+        <li><a href="#rischi">Rischi e come evitarli</a></li>
+        <li><a href="#partire">Da dove partire domani</a></li>
+      </ol>
+    </nav>
+
+    <section class="section" id="definizione">
+      <h2>Cos'è il vibe marketing (definizione operativa)</h2>
+      <p>Il vibe marketing è un approccio al marketing in cui l'intero flusso di lavoro — dalla strategia all'esecuzione — viene potenziato dall'intelligenza artificiale generativa. Non si tratta di usare ChatGPT per scrivere un post. Si tratta di costruire campagne complete attraverso l'AI: testi, visual, landing page, automazioni, analisi, ottimizzazione.</p>
+      <p>Il termine nasce dal <strong>vibe coding</strong> di Andrej Karpathy (febbraio 2025): un modo di programmare in cui si descrive cosa si vuole in linguaggio naturale e l'AI scrive il codice. Il vibe marketing trasferisce la stessa logica al marketing — si descrive la campagna e l'AI la esegue, con supervisione strategica umana.</p>
+      <p>La differenza rispetto al marketing tradizionale non è di qualità — è di velocità e scala. Quello che prima richiedeva un team di 4 persone e 3 settimane, oggi una persona con le competenze giuste e gli strumenti AI lo fa in 2 giorni.</p>
+    </section>
+
+    <section class="section" id="differenza">
+      <h2>Differenza tra vibe marketing e AI-assisted marketing</h2>
+      <p>Molti confondono le due cose. La distinzione è semplice:</p>
+
+      <div class="comparison">
+        <div class="comparison-col">
+          <h3>AI-assisted marketing</h3>
+          <p>Usi l'AI per un singolo task: scrivere un testo, generare un'immagine, analizzare dei dati. Il resto del processo resta manuale e tradizionale.</p>
+          <p class="example">Esempio: usi ChatGPT per scrivere la caption di un post Instagram, poi la impagini manualmente in Canva, la pubblichi manualmente, e analizzi i risultati su un foglio Excel.</p>
+        </div>
+        <div class="comparison-col comparison-accent">
+          <h3>Vibe marketing</h3>
+          <p>L'intera campagna viene costruita attraverso l'AI: testi, visual, landing page, automazione del flusso, A/B test, ottimizzazione. L'umano dirige e supervisiona — non esegue ogni singolo step.</p>
+          <p class="example">Esempio: descrivi la campagna in un prompt strategico, l'AI genera 5 varianti di copy + visual, costruisci la landing page con Lovable in 20 minuti, colleghi l'automazione con Make, lanci e monitori i risultati in tempo reale.</p>
+        </div>
+      </div>
+
+      <p>La maggior parte delle PMI italiane nel 2026 è ancora nella fase AI-assisted. Il vibe marketing è il passo successivo — richiede una mentalità diversa: pensare in termini di flussi end-to-end, non di singoli task.</p>
+    </section>
+
+    <section class="section" id="stack">
+      <h2>Lo stack tecnologico completo</h2>
+      <p>Ecco gli strumenti organizzati per funzione. Non servono tutti dal primo giorno — lo stack cresce con le competenze.</p>
+
+      <div class="stack-table">
+        <div class="stack-row stack-header">
+          <span>Funzione</span>
+          <span>Strumenti</span>
+          <span>Costo/mese</span>
+        </div>
+        <div class="stack-row">
+          <span>Testi e strategia</span>
+          <span>Claude Pro, ChatGPT Plus, Gemini Advanced</span>
+          <span>20-25€</span>
+        </div>
+        <div class="stack-row">
+          <span>Immagini</span>
+          <span>Midjourney, DALL-E, Ideogram</span>
+          <span>10-30€</span>
+        </div>
+        <div class="stack-row">
+          <span>Landing page</span>
+          <span>Lovable, Bolt, Replit Agent</span>
+          <span>0-25€</span>
+        </div>
+        <div class="stack-row">
+          <span>Automazione</span>
+          <span>Make, n8n (self-hosted gratuito)</span>
+          <span>0-29€</span>
+        </div>
+        <div class="stack-row">
+          <span>Email marketing</span>
+          <span>Brevo, Mailchimp (tier gratuito)</span>
+          <span>0-25€</span>
+        </div>
+        <div class="stack-row">
+          <span>Analytics</span>
+          <span>Google Analytics 4 (gratuito), Plausible</span>
+          <span>0-9€</span>
+        </div>
+        <div class="stack-row stack-total">
+          <span>Totale stack base</span>
+          <span></span>
+          <span>50-150€</span>
+        </div>
+      </div>
+
+      <p>Confronto: una singola campagna gestita da un'agenzia costa 3.000-10.000€. Lo stack completo di vibe marketing costa meno in un anno di quello che un'agenzia costa in un mese.</p>
+    </section>
+
+    <section class="section" id="processo">
+      <h2>Il processo in 5 step</h2>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">01</span>
+          <h3>Analisi e prompt strategico</h3>
+          <p>Prima di toccare qualsiasi strumento AI, definisci: chi è il target, quale problema risolvi, quale azione vuoi che faccia, su quale canale. Il prompt strategico non è "scrivi un post" — è un brief completo che dà all'AI tutto il contesto per produrre output rilevante.</p>
+          <p>Tempo: 1-2 ore. È il passaggio più importante — qui si decide se la campagna funziona o no.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">02</span>
+          <h3>Generazione multipla</h3>
+          <p>Chiedi all'AI di generare 5-10 varianti del messaggio, ciascuna con angolo diverso. Fai lo stesso per i visual. Il vantaggio del vibe marketing è che generare 10 varianti costa quanto generarne 1 — il costo marginale è quasi zero.</p>
+          <p>Tempo: 30-60 minuti per copy + visual di un'intera campagna.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">03</span>
+          <h3>Costruzione landing e flusso</h3>
+          <p>Costruisci la landing page con uno strumento AI-first (Lovable, Bolt) partendo dalla descrizione. Collega il form a un'automazione (Make o n8n) che classifica il lead, invia l'email di conferma, notifica il commerciale.</p>
+          <p>Tempo: 2-4 ore per landing page + automazione completa.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">04</span>
+          <h3>Lancio e test paralleli</h3>
+          <p>Lancia le varianti in parallelo. Non 1 campagna — 3-5 varianti simultanee su canali diversi. L'AI ha abbattuto il costo della produzione, quindi puoi testare di più e decidere con dati, non con opinioni.</p>
+          <p>Tempo: 1-2 ore per il setup. Poi monitori per 3-7 giorni.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">05</span>
+          <h3>Ottimizzazione continua</h3>
+          <p>Analizza i risultati, identifica la variante vincente, genera nuove varianti basate su quella. Il ciclo si ripete settimanalmente — non trimestralmente come nel marketing tradizionale. Usa l'AI per analizzare i dati e suggerire ottimizzazioni.</p>
+          <p>Tempo: 1-2 ore a settimana di monitoraggio e aggiustamento.</p>
+        </div>
+      </div>
+
+      <p>Tempo totale dalla strategia al lancio: <strong>1-3 giorni</strong> per una campagna completa. Nel marketing tradizionale: 3-6 settimane.</p>
+    </section>
+
+    <section class="section" id="costi">
+      <h2>Costi reali per una PMI</h2>
+      <p>Confronto concreto per una campagna di lead generation:</p>
+
+      <div class="comparison">
+        <div class="comparison-col">
+          <h3>Con agenzia tradizionale</h3>
+          <ul>
+            <li>Strategia e briefing: 500-1.000€</li>
+            <li>Copywriting: 500-1.500€</li>
+            <li>Design e visual: 500-2.000€</li>
+            <li>Landing page: 800-2.000€</li>
+            <li>Setup automazioni: 500-1.500€</li>
+            <li>Management mensile: 1.000-3.000€</li>
+            <li><strong>Totale setup: 3.000-8.000€</strong></li>
+            <li>Tempi: 3-6 settimane</li>
+          </ul>
+        </div>
+        <div class="comparison-col comparison-accent">
+          <h3>Con vibe marketing</h3>
+          <ul>
+            <li>Strumenti AI: 50-150€/mese</li>
+            <li>Tempo del team: 2-3 giorni</li>
+            <li>Se con consulente esterno: 500-1.500€</li>
+            <li><strong>Totale setup: 500-1.500€</strong></li>
+            <li>Tempi: 1-3 giorni</li>
+            <li>5-10 varianti testate in parallelo</li>
+            <li>Iterazione settimanale inclusa</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>Il risparmio è significativo, ma il vero vantaggio non è il costo — è la velocità di iterazione. Con il vibe marketing testi 10 idee nel tempo in cui l'agenzia ne produce 1. Decidi con dati, non con le opinioni del creative director.</p>
+    </section>
+
+    <section class="section" id="b2b">
+      <h2>Vibe marketing nel B2B</h2>
+      <p>Il B2B è dove il vibe marketing ha l'impatto più sottovalutato. Le PMI B2B italiane hanno cicli di vendita lunghi, pochi prospect ma ad alto valore, e contenuti tecnici complessi da produrre. L'AI eccelle in tutti e tre gli ambiti.</p>
+      <p>Applicazioni concrete per PMI B2B:</p>
+      <ul>
+        <li><strong>Sequenze di outreach personalizzate</strong> — l'AI genera email diverse per ogni prospect basandosi sul settore, il ruolo, le sfide specifiche. Non template generici — personalizzazione su scala.</li>
+        <li><strong>Contenuti tecnici</strong> — white paper, case study, documentazione tecnica prodotti. L'AI con il contesto giusto produce bozze di qualità che il team tecnico perfeziona in ore, non settimane.</li>
+        <li><strong>Landing page per campagne verticali</strong> — una landing per il settore automotive, una per il food, una per l'energia. Con Lovable o Bolt le crei in 30 minuti ciascuna.</li>
+        <li><strong>Lead scoring automatizzato</strong> — l'AI classifica i lead in ingresso basandosi su criteri definiti, indirizzandoli al commerciale giusto con il contesto giusto.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="locale">
+      <h2>Vibe marketing per PMI italiane: il contesto locale</h2>
+      <p>Il tessuto produttivo tra Pesaro e Rimini — e più in generale nelle Marche e in Romagna — è fatto di PMI manifatturiere, aziende di servizi, cooperative, imprese del turismo. Realtà con competenze solide ma team marketing piccoli o inesistenti.</p>
+      <p>Per queste aziende il vibe marketing non è un lusso — è la risposta a un problema reale: come fare marketing di qualità senza un reparto dedicato? Un imprenditore di Fano che produce componenti meccanici non può assumere un team marketing da 3 persone. Ma con gli strumenti giusti e la direzione strategica giusta, può fare lead generation sul mercato tedesco da solo.</p>
+      <p>Il punto critico è la direzione strategica. Gli strumenti AI sono accessibili a tutti — quello che fa la differenza è sapere cosa chiedere, a chi parlare, e come misurare i risultati. Qui entra il ruolo del <a href="https://rossozingone.it/servizi/fractional-cmo-ceo/">fractional CMO</a>: un direttore marketing part-time che imposta la strategia, configura gli strumenti e forma il team sull'uso — poi l'azienda esegue in autonomia.</p>
+      <p>Per approfondire come l'intelligenza artificiale si integra nei processi delle PMI del territorio, consulta la guida su <a href="https://rossozingone.it/servizi/intelligenza-artificiale-per-pmi/">intelligenza artificiale per PMI a Pesaro e Rimini</a>.</p>
+    </section>
+
+    <section class="section" id="rischi">
+      <h2>Rischi e come evitarli</h2>
+
+      <div class="risk-grid">
+        <div class="risk-card">
+          <h4>Contenuti indistinguibili</h4>
+          <p>Se tutti usano gli stessi strumenti con gli stessi prompt, tutto finisce per sembrare uguale. La soluzione: il tuo posizionamento strategico, il tuo tono di voce, la tua esperienza di settore sono il differenziatore. L'AI è l'amplificatore, non la strategia.</p>
+        </div>
+        <div class="risk-card">
+          <h4>Perdita del tono di voce</h4>
+          <p>L'AI tende a produrre testi generici se non gli dai contesto. La soluzione: crea un documento di "vibe guidelines" — tono, parole da usare, parole da evitare, esempi di comunicazione passata. Dallo in pasto all'AI ad ogni prompt.</p>
+        </div>
+        <div class="risk-card">
+          <h4>Velocità senza direzione</h4>
+          <p>Lanciare 10 campagne in 3 giorni nella direzione sbagliata è peggio che lanciarne 1 in 3 settimane nella direzione giusta. La soluzione: l'analisi strategica iniziale (step 01) non si salta mai. L'AI accelera l'esecuzione, non la comprensione del mercato.</p>
+        </div>
+        <div class="risk-card">
+          <h4>Privacy e compliance</h4>
+          <p>L'AI elabora dati delle campagne e dei clienti. La soluzione: usa strumenti conformi al GDPR, non caricare dati sensibili su piattaforme non sicure, e per dati critici considera soluzioni di <a href="https://rossozingone.it/servizi/intelligenza-artificiale-per-pmi/">AI locale con Ollama</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partire">
+      <h2>Da dove partire domani</h2>
+      <p>Un piano concreto per le prime 4 settimane:</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-week">Settimana 1</span>
+          <p>Abbonati a Claude Pro o ChatGPT Plus (20€/mese). Usalo per riscrivere 5 testi esistenti: una pagina del sito, una email commerciale, un post LinkedIn, una descrizione prodotto, una FAQ. Confronta con gli originali.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-week">Settimana 2</span>
+          <p>Crea il tuo documento di "vibe guidelines": tono di voce, parole chiave del settore, parole da evitare, 3 esempi di comunicazione che funziona. Usa questo documento in ogni prompt.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-week">Settimana 3</span>
+          <p>Genera una mini-campagna completa con l'AI: 3 varianti di email + 3 varianti di post LinkedIn + 1 landing page (con Lovable o Bolt). Non lanciarla ancora — valuta la qualità.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-week">Settimana 4</span>
+          <p>Lancia la campagna, monitora i risultati, itera. Hai appena fatto vibe marketing. Decidi se continuare in autonomia o se vuoi un <a href="https://rossozingone.it/servizi/digital-marketing/">consulente di digital marketing</a> che acceleri il processo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <h2>Vuoi accelerare?</h2>
+      <p>Un <a href="https://rossozingone.it/servizi/fractional-cmo-ceo/">fractional CMO con competenze AI</a> imposta il sistema in una settimana e forma il tuo team sull'uso degli strumenti.</p>
+      <p><a href="https://rossozingone.it/contatti/">Prenota un Discovery Day</a> — 30 minuti per capire dove l'AI può fare la differenza nel tuo marketing.</p>
+    </section>
+  </article>
+
+</BaseLayout>
+
+<style>
+  .content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .hero {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-lead {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-meta {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    opacity: 0.6;
+  }
+
+  .toc {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .toc-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
+  .toc ol {
+    padding-left: 1.25rem;
+    margin: 0;
+  }
+
+  .toc li {
+    margin-bottom: 0.375rem;
+    font-size: 0.9375rem;
+  }
+
+  .toc a {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .toc a:hover {
+    color: var(--color-accent);
+  }
+
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section p { margin-bottom: 1rem; }
+  .section p:last-child { margin-bottom: 0; }
+  .section ul, .section ol { margin: 1rem 0; padding-left: 1.5rem; }
+  .section li { margin-bottom: 0.5rem; }
+  .section strong { color: var(--color-text); font-weight: 600; }
+
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  @media (min-width: 640px) {
+    .comparison { grid-template-columns: 1fr 1fr; }
+  }
+
+  .comparison-col {
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
+
+  .comparison-accent {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+  }
+
+  .comparison-col h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .comparison-col ul { list-style: none; padding: 0; margin: 0; }
+  .comparison-col li {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .comparison-col li:last-child { border-bottom: none; }
+  .comparison-accent li { border-color: rgba(109, 40, 217, 0.15); }
+
+  .example {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--color-text-secondary);
+  }
+
+  .stack-table {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+  }
+
+  .stack-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 0.5fr;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .stack-row:last-child { border-bottom: none; }
+
+  .stack-header {
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+
+  .stack-total {
+    font-weight: 600;
+    color: var(--color-accent-dark);
+    background: var(--color-accent-light);
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .step {
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
+
+  .step-number {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .step h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.75rem;
+  }
+
+  .step p {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  .step p:last-child { margin-bottom: 0; }
+
+  .risk-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  @media (min-width: 640px) {
+    .risk-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .risk-card {
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
+
+  .risk-card h4 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .risk-card p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .timeline-item {
+    padding: 1.25rem;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .timeline-week {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-item p {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .cta-section {
+    background: var(--color-accent-light);
+    padding: 2rem;
+    border-radius: 8px;
+    margin-top: 3rem;
+  }
+
+  .cta-section h2 { color: var(--color-accent-dark); }
+</style>
